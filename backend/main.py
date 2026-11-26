@@ -66,7 +66,13 @@ app.add_middleware(
 )
 
 # Initialize DB on startup
-init_db()
+import boto3
+
+S3_BUCKET = os.environ.get("S3_BUCKET")
+s3_client = boto3.client("s3") if S3_BUCKET else None
+
+if not S3_BUCKET:
+    init_db()
 
 
 # ---------------------------------------------------------------------------

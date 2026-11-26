@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:ap-south-1:738727170719:log-group:/aws/lambda/disa-analyzer:*"
+    },
+    {
+      "Sid": "S3ListResults",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::disa-analyzer-738727170719-ap-south-1",
+      "Condition": { "StringLike": { "s3:prefix": ["results/*", "uploads/*", "reports/*"] } }
+    },
+    {
+      "Sid": "S3ReadWriteObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::disa-analyzer-738727170719-ap-south-1/uploads/*",
+        "arn:aws:s3:::disa-analyzer-738727170719-ap-south-1/results/*",
+        "arn:aws:s3:::disa-analyzer-738727170719-ap-south-1/reports/*"
+      ]
+    }
+  ]
+}
